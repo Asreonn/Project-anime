@@ -28,3 +28,13 @@ data/
 __pycache__/
 .venv/
 node_modules/
+*.cbz
+*.cbr
+*.ckpt.aria2
+runtime/
+.pytest_cache/
+series/portraits/
+# Notes and character files about a particular comic stay on this machine; only the made-up example is published
+PROJECT.md
+series/*
+!series/example.json

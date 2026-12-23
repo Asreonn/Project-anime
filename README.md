@@ -1,26 +1,63 @@
-# Project-anime — Local-first cinematic manhwa studio
+# Project-anime
 
-**Durum:** Araştırma ve teknik tasarım (22 Aralık 2026). Uygulama ve gerçek performans testleri henüz yapılmadı.
+> **Bu bir denemedir.** Çalışan ama bitmemiş bir araç; geliştirmesi durduruldu (Aralık 2026). 8 GB ekran kartıyla çıkan sonuç
+> hedeflenen anime kalitesine ulaşmadı. Hazır bir ürün değil, fikir ve başlangıç noktası olarak paylaşılıyor.
 
-## Vizyon
+Bir çizgi roman bölümünü (CBZ, PDF ya da resim klasörü) seslendirilmiş, müzikli, Türkçe altyazılı kısa bir animasyona çevirmeyi deneyen
+komut satırı aracı. Paneller videoya konmaz; yalnızca referanstır, her çekim yeniden çizilir.
 
-Kullanıcıdan gelen, kullanımına yetkili olduğu renkli manhwa PDF'sini sinematik, seslendirilmiş, izlenebilir bir videoya dönüştürmek. Orijinal çizgi ve hikâye korunacak; her panel tam animasyon olmak zorunda değil. Diyalog, karakter duyguları, ağız hareketleri, ortam sesleri ve müzik yüksek kalite hedefinin parçasıdır.
+Depoda çizgi roman sayfası, görsel, ses kaydı, video veya model dosyası yoktur. `series/example.json` uydurma bir örnektir.
+Yalnızca kullanma hakkın olan içerikle çalıştır.
 
-- İlk pilot: PDF'nin ilk anlatı bütünlüğünü oluşturan yaklaşık 10 saniye; kullanıcı sahneyi ve aşamaları inceleyebilecek.
-- İlk tam bölüm hedefi: yaklaşık 10 dakika; çalışma süresi 6–8 saat (donanım benchmark ile doğrulanacak).
-- Maksimum API bütçesi: $2/bölüm. LLM dışında varsayılan olarak her işlem yerel. Elektrik maliyeti ayrıca ölçülecek.
-- Hedef donanım: i7-14700HX, RTX 4060 Laptop 8 GB VRAM, mevcut 16 GB RAM. 32 GB RAM yükseltmesi performans adayıdır; ölçülmeden şart sayılmaz.
-- Çıktı: 16:9, 1920×1080 hedef teslim, 24 fps, MP4; yerel üretim daha düşük çözünürlükte olabilir. Upscale gerçek kaynak detayının yerini tutmaz.
-- Veri ve içerik yerel kalır; ücretli veya uzaktan görsel işlem kabul edilen içeriğe, sağlayıcı şartlarına ve açık kullanıcı seçimine bağlıdır. Kaynak PDF, model ağırlıkları, veri setleri ve kişisel/render çıktıları bu repo'ya yüklenmez.
-- Bu depo özel araştırma ve dokümantasyon içindir. Henüz uygulanmış bir özellik veya doğrulanmış kalite iddiası yoktur.
+## Nasıl çalışır
 
-## Dokümantasyon
+| Aşama | Ne yapar | Araç |
+|---|---|---|
+| Okuma | panelleri ayırır, balonları bulur, metni ve konuşanı okur | RT-DETR, çevrimiçi dil modeli |
+| Temizlik | balon ve ses yazılarını siler | LaMa, Real-ESRGAN |
+| Yönetmenlik | bölümü okur, çekimleri yazar; hız çizgisi, titreme ve panel şeklini harekete çevirir, planı denetler | çevrimiçi dil modeli |
+| Ses | satırın duygusuna göre seslendirir, dinleyip zayıf olanı yeniden oynar | Chatterbox, Whisper |
+| Portre | karakteri sahnedeki kıyafetiyle bir kez çizer, bütün çekimlerde kullanır | MiniMax H3 |
+| Çekim | her çekimi 960x544 olarak üretir, dudakları sese uydurur | MiniMax H3 Ref2VA, ComfyUI |
+| Efekt ve müzik | sahneye göre üretir, konuşma altında kısar | Stable Audio, ACE-Step |
+| Eleştirmen | bitmiş sahneyi video olarak izler, zayıf yerleri yeniden çektirir | video izleyebilen bir model |
 
-1. [Ürün gereksinimleri ve arayüz](PRODUCT_DESIGN.md)
-2. [PDF, panel ve manhwa feature çıkarımı](FEATURE_EXTRACTION.md)
-3. [Üretim mimarisi, orkestrasyon ve veri sözleşmeleri](ARCHITECTURE.md)
-4. [Modeller, araçlar, yedekler ve kaynaklar](TOOL_RESEARCH.md)
-5. [Ses, müzik, efekt ve lip-sync](AUDIO_DESIGN.md)
-6. [Pilot, ölçümler, bütçe ve geliştirme aşamaları](PILOT_AND_ROADMAP.md)
+## Gerekenler
 
-Önerilen başlangıç: MiniMax H3 FL2VA + seçici animasyon/2.5D, Chatterbox ses, MAGI panel/karakter tespiti ve Qwen3-VL/DeepSeek sahne analizi. Modeller pilotun karşılaştırma sonuçlarına göre değiştirilebilir.
+- Linux, FFmpeg, `uv`, Tesseract ve `~/AI/ComfyUI` altında kendi ortamıyla kurulu ComfyUI (yol `config.toml` içinde)
+- En az 8 GB VRAM'li NVIDIA kart, 16 GB RAM ve geniş takas alanı, modeller için yaklaşık 95 GB disk
+- Okuma ve yönetmenlik için bir komut: Antigravity (`agy`), `claude` ya da `opencode`. **Paneller seçtiğin hizmete gönderilir.**
+  Video izleme ve ses dinleme yalnızca `agy` ile çalışır.
+
+## Kullanım
+
+```bash
+scripts/download_models.sh            # modeller
+scripts/setup.sh                      # Python ortamları
+./anime doctor --graphs               # her şey yerinde mi
+
+./anime research --title "Seri adı"   # karakter dosyasını taslak yazar (ya da series/example.json'ı kopyala)
+./anime cast <karakter> ears:p016     # karaktere ses ver
+./anime --config config.fast.toml run 1 --source bolum.pdf --panels 1-9
+./anime --config config.fast.toml chapter 1 --source bolum.pdf
+```
+
+Yarıda kalan iş aynı komutla sürer. `script.json` ve `storyboard.json` elle düzeltilebilir.
+
+## Bilinen sınırlar
+
+- RTX 4060 Laptop'ta (8 GB) 5 saniyelik çekim yaklaşık 3 dakika; yeniden çekimlerle bir bölümün saatler sürmesi beklenir. Baştan sona bir bölüm hiç tamamlanmadı.
+- Hızlı harekette titreme ve bulanıklık olur; yüzler ve mekân çekimler arasında kayabilir. Eleştirmen döngüsü tam bir bölümde denenmedi.
+- Çekim 8-9 GB bellek ve takas kullanır. `[limits]` değerlerini düşürmek masaüstünün kapanmasına yol açabilir.
+- Çevrimiçi modellerin kotası yoğun kullanımda dolar.
+
+Testler (model gerekmez): `.venv/bin/python -m pytest -q`
+
+## Lisans notu
+
+Modellerin ve seslerin kendi lisansları geçerlidir. `cast` komutunun indirdiği EARS kayıtları CC BY-NC 4.0'dır: ticari kullanım yok, kaynak belirtilir.
+
+## İlk tasarım belgeleri
+
+Uygulamadan önce yazıldılar, bazı kararlar sonradan değişti: [ürün](PRODUCT_DESIGN.md), [panel çıkarımı](FEATURE_EXTRACTION.md),
+[mimari](ARCHITECTURE.md), [araçlar](TOOL_RESEARCH.md), [ses](AUDIO_DESIGN.md), [pilot](PILOT_AND_ROADMAP.md).

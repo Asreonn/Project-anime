@@ -1,0 +1,141 @@
+{
+  "title": "The Lamp in the Tower",
+  "author": "nobody: an invented example",
+  "setting": "A small harbour town with an old lighthouse.",
+  "tone": "Warm everyday drama with dry humour.",
+  "sources": [],
+  "notes": "Example profile. Copy it to series/<name of your comic>.json, or let ./anime research draft one.",
+  "characters": [
+    {
+      "id": "daren",
+      "name": "Daren Holt",
+      "aliases": [
+        "Mr. Daren",
+        "the lamp maker"
+      ],
+      "gender": "male",
+      "age": "young",
+      "role": "Lead. Repairs lamps in a small shop.",
+      "look": "young man, short messy brown hair, grey eyes, green work apron over a white shirt",
+      "speech": "Polite, thinks aloud, stammers when flustered.",
+      "voice": {
+        "description": "a gentle young man with a warm light tenor voice, medium pace",
+        "pitch": -1.5,
+        "expressiveness": 0.5,
+        "guidance": 0.5,
+        "actor": "ears:p016",
+        "fixed": true
+      }
+    },
+    {
+      "id": "rhea",
+      "name": "Rhea",
+      "aliases": [
+        "Aldric",
+        "Rhea Aldric",
+        "Master Aldric",
+        "the keeper"
+      ],
+      "gender": "female",
+      "age": "young",
+      "role": "Keeper of the lighthouse, known in town only by her family name.",
+      "look": "young woman, long black hair in a braid, green eyes, blue coat with brass buttons",
+      "speech": "Calm and brief.",
+      "voice": {
+        "description": "a calm young woman with a clear low voice, unhurried",
+        "pitch": 0.5,
+        "expressiveness": 0.28,
+        "guidance": 0.45,
+        "actor": "ears:p043",
+        "fixed": true
+      }
+    },
+    {
+      "id": "theodora",
+      "name": "Theodora Finch",
+      "aliases": [
+        "Dame Theodora"
+      ],
+      "gender": "female",
+      "age": "adult",
+      "role": "Head of the harbour watch.",
+      "look": "tall woman, short white hair, dark blue uniform with a white belt",
+      "speech": "Formal and direct.",
+      "voice": {
+        "description": "a firm adult woman with a deep even voice",
+        "pitch": -0.5,
+        "expressiveness": 0.4,
+        "guidance": 0.55,
+        "actor": "ears:p024"
+      }
+    },
+    {
+      "id": "storyteller",
+      "name": "Old storyteller",
+      "aliases": [],
+      "gender": "unknown",
+      "age": "old",
+      "role": "Tells the legend of the first lamp.",
+      "look": "old person in a long grey shawl",
+      "speech": "Slow, enjoys the pauses.",
+      "voice": {
+        "description": "an old storyteller with a dry, soft voice, slow pace",
+        "pitch": -3.5,
+        "expressiveness": 0.45,
+        "guidance": 0.3
+      }
+    },
+    {
+      "id": "millie",
+      "name": "Millie",
+      "aliases": [
+        "Millie Finch"
+      ],
+      "gender": "female",
+      "age": "young",
+      "role": "Daren's loud and loyal neighbour.",
+      "look": "girl with short curly blonde hair, freckles, yellow dress",
+      "speech": "Fast, cheerful, easily outraged.",
+      "voice": {
+        "description": "a bright lively girl, quick pace",
+        "pitch": 3.0,
+        "expressiveness": 0.75,
+        "guidance": 0.55,
+        "actor": "ears:p035",
+        "younger": 2.5,
+        "fixed": true
+      }
+    },
+    {
+      "id": "mr_barlow",
+      "name": "Mr. Barlow",
+      "aliases": [
+        "Barlow"
+      ],
+      "gender": "male",
+      "age": "adult",
+      "role": "A customer who is never satisfied.",
+      "look": "middle-aged man, stout and bald, red moustache, brown coat",
+      "speech": "Loud, interrupts everybody.",
+      "voice": {
+        "description": "a gruff middle-aged man with a rough low voice",
+        "pitch": -3.0,
+        "expressiveness": 0.8,
+        "guidance": 0.5,
+        "actor": "ears:p025",
+        "fixed": true
+      }
+    }
+  ],
+  "narrator": {
+    "description": "a calm adult narrator with a rich, low, clear voice, slow pace",
+    "pitch": -1.0,
+    "expressiveness": 0.4,
+    "guidance": 0.4
+  },
+  "pronunciation": {
+    "Solene": "So-len",
+    "Rhea": "Ree-ah",
+    "Aldric": "All-drick"
+  }
+}
