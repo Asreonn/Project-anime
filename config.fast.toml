@@ -1,0 +1,102 @@
+# Project-anime settings. Every path may be absolute or relative to this file.
+
+[paths]
+workspace = "workspace"
+models = "models"
+comfy = "~/AI/ComfyUI"          # used read-only; our nodes and outputs live in runtime/comfy
+tts_python = "runtime/tts/bin/python"
+voices = "voices"               # voices/<comic>/<character_id>.wav, or made by ./anime voices
+
+[video]
+width = 1920
+height = 1080
+fps = 24
+crf = 16
+
+[panels]
+min_area = 0.012                # fraction of width² below which a blob is not a panel
+max_aspect = 2.0                # taller than this many page widths is split at a calm row
+clean_text = true               # remove balloons and lettering from the picture
+
+[analysis]
+ocr_agreement = 0.55            # below this VLM/Tesseract similarity a line is flagged for review
+
+[voice]
+# "chatterbox"  seconds per line
+# "h3"          minutes per line, more natural acting; continues each character's reference voice
+engine = "chatterbox"
+source_language = "en"
+language = "en"                 # e.g. "tr": lines are translated before synthesis
+exaggeration = 0.5              # used only for characters without a series profile
+line_gap = 0.35                 # seconds between lines
+lead_in = 0.45
+
+[director]                      # reads the panels, stages the scenes, translates, finds the comic marks and reviews every shot
+# "provider/model"     any model OpenCode is signed in to that can see pictures; `opencode models` lists them
+# "sonnet" or "opus"   the `claude` command, on your own Claude plan
+# "agy/<model>"         Google's Antigravity command, on your own Google plan; `agy models` lists them
+# The panels leave this machine.
+# free, with a daily limit: "opencode/muse-ember-1.1-free"; its paid twin: "openrouter/meta/muse-ember-1.1"
+model = "agy/gemini-4-neon-medium"
+critic = "agy/gemini-4-neon-medium"     # watches the finished cut and hears every voice, effect and piece of music; needs a model with ears
+backups = ["sonnet"]                    # asked in turn when the first one does not answer
+wait_for_critic = false         # quota empty: film on without his ears and eyes, he can judge later
+wait_for_quota = true           # when the free questions of the day are used up: wait and go on later; false: stop
+
+[subtitles]
+languages = ["tr"]              # translated by the director; the spoken language is always added too
+burn = true                     # also write <video>.tr.mp4 with the first language drawn into the picture
+
+[research]                      # ./anime research: drafts series/<comic>.json
+model = "opencode/deepseek-v4.1-flash-free"
+websearch = "tinyfish"          # OpenCode web search provider
+timeout_minutes = 10
+
+[animate]
+enabled = true
+# "film"    every shot is staged anew in 16:9 and animated; the panels are references for people, place and moment
+# "panels"  the camera moves over the drawn panels and H3 animates the liveliest ones
+style = "film"
+film_steps = 4                  # with the 4-step LoRA; faster than 8 with the older one and cleaner in fast motion
+film_model = "minimax_h3_ref2va_pruned_w4a8_mixed.safetensors"     # or minimax_h3_hybrid_pruned_w4a8.safetensors, see scripts/merge_hybrid.py
+film_lora = "minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors"      # fast arms stay whole; the older v0.1 LoRA smears them
+film_vae = "minimax_h3_video_vae_int8_convrot.safetensors"
+film_encoder = "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"      # reads the shot plan for H3; about 10 s more a shot, and roles stay right. "" for the 4B stand-in
+desmear = false                 # redraw fast moments in slow motion against shimmering limbs; needs the H3-Desmear nodes
+joined_frames = 243             # film neighbouring shots of one place together up to this length (243 = 10 s): room and props stay the same; 0: one by one
+# Who speaks in fully animated shots:
+#   "synced"  our own voices, handed to H3 so that it moves the lips to them (same voice in every shot)
+#   "h3"      H3 speaks the lines itself from the character's voice description (voice may drift between shots)
+#   "off"     our own voices over a picture whose lips are not matched
+speech = "synced"
+max_shots = 6                   # the most expensive knob: roughly 10 minutes per shot
+min_motion = 2                  # 0-3 score from the analysis needed to deserve full motion
+width = 960                     # half the shimmer of 864x480 on fast limbs, for about 15% more time
+height = 544
+steps = 20
+max_frames = 158                # 17k+5; largest length reported stable on 8 GB
+seed = 7
+sharpen = true                  # redraw the lines when enlarging to the film size; about 10 s a shot
+plates = true                   # first draw a calm portrait of each actor and an empty view of each place, and film from those
+retakes = 1                     # film a shot again, at most this often, when the director finds it faulty
+screenings = 2                  # how often the critic may send a finished scene back; the best cut is kept
+
+[sound]
+sfx = true
+music = true
+# levels are relative to speech
+dialogue_db = 0.0
+sfx_db = -5.0
+ambience_db = -16.0
+music_db = -13.0
+duck_db = -8.0
+lufs = -16.0
+
+[limits]                        # free memory a heavy stage needs before it may start
+yield_to = ["SteamLaunch AppId="]   # while a program started with these arguments runs, the GPU is left alone
+comfy_ram_gb = 5.0             # models are read from disk as needed; below this the machine starts to crawl
+comfy_swap_gb = 7.0            # filming fills up to 5 GB of swap; when swap and memory are full the desktop is killed
+tts_swap_gb = 3.0
+comfy_vram_gb = 5.5
+tts_ram_gb = 4.0
+tts_vram_gb = 4.0
