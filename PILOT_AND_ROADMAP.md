@@ -1,7 +1,7 @@
 # Pilot, benchmark, 6–8h / $2 ceiling and implementation roadmap
 
 ## Evidence and baseline
-The Spark in Your Eyes is the example, not bundled input. [Official series](https://www.webtoons.com/en/fantasy/the-spark-in-your-eyes/list?title_no=3210). The first two episode viewers exposed 97 and 83 image entries during research; image strips are not guaranteed panels. Actual episode duration must be derived from user's local PDF, panel grouping, dialogue length and timing. Approx. 5–10 min is only an initial assumption. 
+No comic is bundled. The first two episode viewers of the series used for planning exposed 97 and 83 image entries during research; image strips are not guaranteed panels. Actual episode duration must be derived from user's local PDF, panel grouping, dialogue length and timing. Approx. 5–10 min is only an initial assumption. 
 [Same GPU class report](https://github.com/reventadirecta/MiniMax-H3-ComfyUI-8GB-VRAM/blob/main/docs/PERFORMANCE.md) observed 6.6 s output in 10–11+ min at 544x960. Use target hardware benchmark, not a guaranteed service level.
 
 ## Pilot user flow (about 10 seconds)
